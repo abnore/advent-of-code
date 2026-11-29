@@ -1,0 +1,8 @@
+0                 => 1
+1-9               => x1024
+10-99             => split in the middle
+100-999           => x1024
+1000-9999         => split in the middle
+10000-99999       => x2024
+100000-999999     => split in the middle
+... 
