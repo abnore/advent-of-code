@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 typedef struct node {
-    struct node *next, *prev;
+    struct node *next;
     char *num;
     int len;
 } node;
@@ -24,32 +24,13 @@ static void insert_node(llist *list, char *num, int len, node *b)
     a->num = strndup(num, len);
     a->len = len;
     a->next = NULL;
-    a->prev = NULL;
 
     if (list->head == NULL){
         list->head = a;
     } else if (b) {
-        if (b->next) b->next->prev = a;
         a->next = b->next;
-        a->prev = b;
         b->next = a;
     }
-}
-
-// remove a, free and cleanup
-static void remove_node(node *a)
-{
-    if (a==NULL) return;
-    // have node before me. hand off next/NULL
-    if (a->prev) {
-        a->prev->next = a->next;
-        a->next->prev = a->prev;
-    } else {
-        // head - first in list
-        a->next->prev = NULL;
-    }
-    if (a->num) free(a->num);
-    free(a);
 }
 
 static void print_list(llist *list) {
@@ -67,14 +48,11 @@ static void split(llist *list, node *a){
     char buf[BUFSIZ]={0};
 
     if (strcmp(a->num, "0")==0){
-        a->num = strdup("1");
+        a->num[0] = '1';
         a->len = 1;
     } else if (a->len%2 == 0){
-
         int mid = a->len / 2; // len of new
-        int lo = mid - 1; // from 0 to this index
-        int hi = mid; // from this index to len-1
-        snprintf(buf, mid + 1, "%s", &a->num[hi]);
+        snprintf(buf, mid + 1, "%s", &a->num[mid]);
 
         // shaving off the zeros
         uint64_t clean = atol(buf);
@@ -82,7 +60,7 @@ static void split(llist *list, node *a){
         sprintf(buf, "%llu", clean);
 
         insert_node(list, buf, strlen(buf), a);
-        a->num[hi] = '\0';
+        a->num[mid] = '\0';
         a->len = mid;
 
     } else {
@@ -100,15 +78,14 @@ static void split(llist *list, node *a){
 
 static void blink(llist *list){
     node *curr = list->head;
-    while(curr){
-
-        curr = curr->next;
+    while (curr) {
+        node *next = curr->next;
+        split(list, curr);
+        curr = next;
     }
 }
 
-
 int pt1(FILE* fp){
-
     // read in line, removing new-line
     char *start=NULL; size_t cap=0;
     ssize_t n = getline(&start, &cap, fp); start[n-1]=0;
@@ -136,16 +113,10 @@ int pt1(FILE* fp){
     print_list(&list);
     int ROUNDS = 25;
     for(int i=0; i<ROUNDS; i++){
-        curr = list.head;
-        while (curr) {
-            node *next = curr->next;
-            split(&list, curr);
-            curr = next;
-        }
+        blink(&list);
         // print_list(&list);
     }
 
-    // figure out stone splitting
     curr = list.head;
     int stones=0;
     while (curr) {
@@ -153,7 +124,5 @@ int pt1(FILE* fp){
         stones++;
     }
 
-
-    // process the initial line
     return stones;
 }
