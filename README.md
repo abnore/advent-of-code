@@ -7,30 +7,15 @@ Each year gets its own Christmas magic. 🎄✨
 
 ## $${\Large \color{gold}⭐\ Years}$$
 
-- **2015** — $${\color{red}Incomplete}$$ (Found it enjoyable and went back for earlier years)  
-- **2024** — $${\color{red}Incomplete}$$ 
-- **2025** — $${\color{green}Complete}$$  
+- **2015** - $${\color{green}Complete}$$ (Found it enjoyable and went back for earlier years)
+- **2016** - $${\color{red}Incomplete}$$
+- **2024** - $${\color{red}Incomplete}$$ 
+- **2025** - $${\color{green}Complete}$$  
   My first *fully structured* AoC with:
   - `main.c`, `pt1.c`, `pt2.c`
   - standardized input files (`input.in`, `test.in`)
   - a reusable Makefile template  
   - and **Blackbox** logging integrated from Day 1 ✨
-
----
-
-## $${\Large \color{green}📁\ Workshop\ Layout}$$
-
-```
-.
-├── 2015/     → First year
-├── 2024/     → Old attempt (kept, but ignored)
-├── 2025/     → Current
-└── README.md → You are here!
-```
-
-Each year folder is completely self-contained.
-
----
 
 ## $${\Large \color{green}🔧\ Dependency:\ Blackbox}$$
 
@@ -55,7 +40,7 @@ Once installed, the Christmas elves will whisper debug messages directly to your
 
 ---
 
-## $${\Large \color{lightblue}❄️\ Running\ a\ 2025\ Day}$$
+## $${\Large \color{lightblue}❄️\ Running\ a\ Day}$$
 
 Build:
 
