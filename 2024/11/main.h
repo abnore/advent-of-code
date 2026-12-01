@@ -1,5 +1,6 @@
 #pragma once
 #include <stdio.h>
+#include <stdlib.h>
 
 int pt1(FILE* fp);
-int pt2(FILE* fp);
+uint64_t pt2(FILE* fp);
