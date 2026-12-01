@@ -21,8 +21,7 @@ int pt2(FILE* fp){
 
     char *line = NULL;
     size_t cap=0;
-    ssize_t n;
-    while( (n=getline(&line, &cap, fp) != -1) ){
+    while( getline(&line, &cap, fp) != -1 ){
         int num = atoi(line);
 
         if (!contains(&all_ids, num))  {
@@ -52,7 +51,6 @@ int pt2(FILE* fp){
         }
         if (mi < lo){
             mi = lo;   mi_idx = lo_idx;
-            hi = mi;   hi_idx = mi_idx;
             lo = cur;  lo_idx = i;
         }
 
