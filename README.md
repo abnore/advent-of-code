@@ -1,21 +1,24 @@
 # $${\Huge \color{red}A\color{green}d\color{red}v\color{green}e\color{red}n\color{green}t\ \color{red}o\color{green}f\ \color{red}C\color{green}o\color{red}d\color{green}e🎅}$$
 
-Welcome to my cozy little workshop of Advent of Code solutions.  
+Welcome to my cozy little workshop of Advent of Code solutions.
 Each year gets its own Christmas magic. 🎄✨
 
 ---
 
 ## $${\Large \color{gold}⭐\ Years}$$
 
-- **2015** - $${\color{green}Complete}$$ (Found it enjoyable and went back for earlier years)
+- **2015** - $${\color{green}Complete}$$
 - **2016** - $${\color{red}Incomplete}$$
-- **2024** - $${\color{red}Incomplete}$$ 
-- **2025** - $${\color{green}Complete}$$  
+- **2024** - $${\color{red}Incomplete}$$
+- **2025** - $${\color{green}Complete}$$
   My first *fully structured* AoC with:
   - `main.c`, `pt1.c`, `pt2.c`
   - standardized input files (`input.in`, `test.in`)
-  - a reusable Makefile template  
+  - a reusable Makefile template
   - and **Blackbox** logging integrated from Day 1 ✨
+- **2026** — $${\color{gold}Ongoing}$$
+  - Keeping the *structured* setup, removing **Blackbox**. Using LLDB to debug instead.
+
 
 ## $${\Large \color{green}🔧\ Dependency:\ Blackbox}$$
 
@@ -25,7 +28,7 @@ This repo uses my lightweight C logging library **Blackbox**:
 
 [![Blackbox Logger](https://img.shields.io/badge/Blackbox-Logger-gold?style=for-the-badge&logo=c&logoColor=black)](https://github.com/abnore/BlackBox)
 
-Install it before building the 2025 solutions:
+Installation:
 
 ```
 git clone https://github.com/abnore/blackbox

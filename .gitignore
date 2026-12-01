@@ -1,9 +1,6 @@
 # Binaries
 main
-*.o
-*.out
-*.bin
 
 # Advent of Code specifics
+test.in
 input.in
-instruct.md
