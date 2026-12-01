@@ -1,0 +1,53 @@
+# $${\Huge \color{gold}Advent\ of\ Code\ 2025}$$
+
+Welcome to my 2026 AoC 🎅✨
+
+Each day has:
+
+- `main.c`, `pt1.c`, `pt2.c`
+- `Makefile`
+- `test.in` (ignored from Git)
+- `input.in` (ignored from Git)
+
+---
+
+## $${\Large \color{lightblue}❄️\ Progress}$$
+
+| Day | Stars |
+|-----|--------|
+| 1 | $${\Large \color{gold}★★}$$ |
+| 2 | $${\Large \color{red}★★}$$ |
+| 3 | $${\Large \color{red}★★}$$ |
+| 4 | $${\Large \color{red}★★}$$ |
+| 5 | $${\Large \color{red}★★}$$ |
+| 6 | $${\Large \color{red}★★}$$ |
+| 7 | $${\Large \color{red}★★}$$ |
+| 8 | $${\Large \color{red}★★}$$ |
+| 9 | $${\Large \color{red}★★}$$ |
+| 10 |$${\Large \color{red}★★}$$ |
+| 11 |$${\Large \color{red}★★}$$ |
+| 12 |$${\Large \color{red}★★}$$ |
+
+---
+
+## $${\Large \color{green}🛠️\ How\ to\ Run}$$
+
+### Build
+debugging this year with LLDB.
+
+```
+make
+make debug
+```
+
+### Run with example input
+
+```
+make test
+```
+
+### Run with puzzle input
+
+```
+make run
+```
