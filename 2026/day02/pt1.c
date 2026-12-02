@@ -1,15 +1,14 @@
 #include "main.h"
 
-static char waypoint[] = "roygbv";
-static int ptr = 0;
-static int len = 6; // index 0-5
-
 int pt1(FILE* fp){
     int answer=0;
 
-    char c;
+    char waypoint[] = "roygbv";
+    int ptr = 0;
+    int len = 6; // index 0-5
+    int c;
     char start = waypoint[ptr];
-    while((c=(char)fgetc(fp))!=EOF)
+    while((c=fgetc(fp))!=EOF)
     {
         if (c=='\n') break;
 
@@ -19,11 +18,11 @@ int pt1(FILE* fp){
         } else {
             int count=0;
             while(c!=start){
-                start = waypoint[(ptr++)%len];
+                start = waypoint[(++ptr)%len];
                 count++;
-                if(c==start) answer += count;
             }
+            answer += count;
         }
     }
-    return answer-1;
+    return answer;
 }
