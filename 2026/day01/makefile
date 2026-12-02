@@ -1,5 +1,3 @@
-CC      = clang
-
 SRC = main.c pt1.c pt2.c
 BIN = main
 FILE = input.in

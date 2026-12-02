@@ -65,7 +65,7 @@ int pt1(FILE* fp){
         all_ids.high[0] = hi_idx;
         all_ids.high[1] = mi_idx;
         all_ids.high[2] = lo_idx;
-        // printf(" current: %i => %i %i %i\n", cur, hi, mi, lo);
+        printf(" current: %i => %i %i %i\n", cur, hi, mi, lo);
     }
 
     for(int i=0; i<3; i++){
