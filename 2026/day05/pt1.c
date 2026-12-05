@@ -48,11 +48,11 @@ static int bksp(Display d){
  * Only drawback is that we needed the same input into all, but we make an
  * object called Display that can have 0 values, and gets passed through.
  * */
-int (*microwave_buttons[6])(Display d) = {
+static int (*microwave_buttons[6])(Display d) = {
     append, mult, div_disp, replace, octal, bksp
 };
 
-char *button[6] = {
+static char *button[6] = {
     "append", "mult", "div_disp", "replace", "octal", "bkps"
 };
 
