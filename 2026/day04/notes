@@ -1,0 +1,52 @@
+We have to find smallest unique series.
+Fill in from the **ordered** list
+minimum, so first try to fill in with using only the letters already there.
+
+I can safely chop off leading and trailing, they have no effect on pattern
+
+Compress to get max, unique colors to get min and now we have search space
+bounded by uptter and lower
+
+exl
+
+?rv compresssed is just rv
+
+And now we know the pattern iss either rv or vr. So if upper and lower bounds
+are the same, we can also just return it!
+
+??bg?v?? compressed is bg?v
+
+Now we have uniq letters is bgv and max is bg?v and we need a pattern
+that works here works, and can produce the original.
+
+bgbv bggv bgvv are all the variants. and they are all 4. 
+
+o??v???y is the same as compressed, ovy min
+space to search is 3 and 8
+
+so we begin with ovy,
+
+ovyovyov and we compare with the origina
+o??v???y doesnt match, then oyv
+
+oyvoyvoy
+o??v???y doesnt match
+
+etc.. all possible 3 letter combinations doesnt work, then 4, doesnt work, then
+5 combinations.. ovyvo produces
+ovyvoovy
+o??v???y matches, so we have 5 here
+
+bg?v
+minlen 3, maxlen 4, 
+bgv = 3 unique
+
+3 times
+b
+bb
+bbb -- base case!
+bbbb is the string we match on
+
+
+build = [bbb0]
+         ^  ^ 
