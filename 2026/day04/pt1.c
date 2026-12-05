@@ -77,7 +77,7 @@ static int permutations(char *unique, char *compstr, int maxlen,
             build[target_len+i] = build[i%target_len];
         }
         if(str_match(compstr, build, maxlen)) {
-            printf("Found a match, returning %.*s\n",target_len, build);
+            // printf("Found a match, returning %.*s\n",target_len, build);
             return rec_idx;
         }
         // If no match but we are still done
@@ -107,13 +107,13 @@ int pt1(FILE* fp){
     while( (n=getline(&barcode, &cap, fp)) != -1 )
     {
         barcode[--n]='\0'; // remove \n
-        printf("Barcode <%s> len=%zu\n", barcode, n);
+        // printf("Barcode <%s> len=%zu\n", barcode, n);
 
         // Removing trailing and leading wildcards, and now we dont need the
         // original line anymore. We have a maximum length of the pattern now
         char *compressed = compress_string(barcode, n);
         int max_len = strlen(compressed);
-        printf("Compressed line: <%s> len=%i\n", compressed, max_len);
+        // printf("Compressed line: <%s> len=%i\n", compressed, max_len);
 
         // Here we know its 1, count it and skip
         if (max_len <= 1) {
@@ -127,8 +127,8 @@ int pt1(FILE* fp){
         int min_len=strlen(minimum_search);
         if (!min_len) min_len = 1;
 
-        printf("Unique colors <%s>, len=%i\n", minimum_search, min_len);
-        printf("\n");
+        // printf("Unique colors <%s>, len=%i\n", minimum_search, min_len);
+        // printf("\n");
 
         if (max_len == min_len) {
             total_instructions += min_len;
