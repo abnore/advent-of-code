@@ -16,10 +16,10 @@ Each day has:
 | Day | Stars |
 |-----|--------|
 | 1 | $${\Large \color{gold}★★}$$ |
-| 2 | $${\Large \color{red}★★}$$ |
-| 3 | $${\Large \color{red}★★}$$ |
-| 4 | $${\Large \color{red}★★}$$ |
-| 5 | $${\Large \color{red}★★}$$ |
+| 2 | $${\Large \color{gold}★★}$$ |
+| 3 | $${\Large \color{gold}★★}$$ |
+| 4 | $${\Large \color{gold}★★}$$ |
+| 5 | $${\Large \color{gold}★★}$$ |
 | 6 | $${\Large \color{red}★★}$$ |
 | 7 | $${\Large \color{red}★★}$$ |
 | 8 | $${\Large \color{red}★★}$$ |
