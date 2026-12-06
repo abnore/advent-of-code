@@ -97,10 +97,6 @@ int pt2(FILE* fp){
                 accum=0;
             }
         }
-        // the first num in temp will connect to the rest, and all the others
-        // need to connect the first one, but there are no implicit connections
-        // to the group on the right hand side of -
-
         int first = line_arr[0];
         lights[first].num = first;
 
@@ -117,13 +113,6 @@ int pt2(FILE* fp){
     for(int i=0; i<AMOUNT; i++){
         if (lights[i].num){
             count++;
-            int nextto=lights[i].other_count;
-            printf("%i:", lights[i].num);
-
-            for(int j=0; j< nextto; j++){
-                printf(" %i ", lights[i].other[j]);
-            }
-            printf("\n");
         }
     }
 
@@ -133,12 +122,8 @@ int pt2(FILE* fp){
     for(int i=0; i<count; i++){
         if (lights[i].other_count == 2) {
             corners[corner_idx++] = i;
-            printf("Found a corner! It is light num %i connected with %i %i\n",
-                    lights[i].num, lights[i].other[0], lights[i].other[1]);
         }
     }
-    printf("I now have 4 corners, the first one being num %i\n"
-            "Let us do a BFS on it\n", corners[0]);
 
     enum {FIRST, SECOND};
     Light *next_starting = NULL;
@@ -154,5 +139,14 @@ int pt2(FILE* fp){
     printf("ID:%i (%i,%i)\n", lights[3].num, lights[3].x, lights[3].y);
     printf("ID:%i (%i,%i)\n", lights[2026].num, lights[2026].x, lights[2026].y);
 
+    // Simple vector calculation by hand, flip x and y and sign on x
+    int v1x = lights[1].x - lights[2026].x;
+    int v1y = lights[1].y - lights[2026].y;
+    int new_v1x = 47;
+    int new_v1y = 30;
+    int new_2026x = new_v1x - v1y;
+    int new_2026y = new_v1y + v1x;
+
+    printf("New 2026 coords: (%i,%i)\n", new_2026x, new_2026y);
     return 0;
 }

@@ -157,7 +157,7 @@ int pt1(FILE* fp){
     // for(int i=0; i<diagonal_count; i++){
     //     printf("%i ", diag_one[i]);
     // }
-    printf("\n");
+    // printf("\n");
     for(int i=0; i<diagonal_count; i++){
         if (lights[diag_one[i]].other_count == 2){
             // printf("Found a corner! %i\n", diag_one[i]);
