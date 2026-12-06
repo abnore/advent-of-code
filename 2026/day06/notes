@@ -95,3 +95,180 @@ we store the num.
 
 First I made a DFS, and that is not correct. I had to google the algorithm, I
 couldnt remember it. BFS is iterative, and uses queue and visited. 
+
+
+==== part 2
+
+
+position the lights like so
+What is the coord for 2026? 
+
+  0  1  2
+0 4--9--2
+  |  |  |
+1 1--6--5
+  |  |  |
+2 3--8--7
+
+4 0,0
+
+1 0,1 9 1,0
+
+3 0,2 6 1,1 2 2,0
+
+1 1,0
+2 0,2
+3 2,0
+
+7 2 2
+
+Printing out the complete test array, it comes in this order flat:
+2 5 9 7 6 4 8 1 3
+
+its a zig zag pattern.. 
+2 9 4
+5 6 1
+7 8 3
+
+IDs          BFS levels
+2  9  4      0  1  2
+5  6  1      1  2  3
+7  8  3      2  3  4
+
+This is a property of BFS, like so:
+Level 0: 2
+Level 1: 5 9
+Level 2: 7 6 4
+Level 3: 8 1
+Level 4: 3
+
+Level 0: 7
+Level 1: 5 8
+Level 2: 2 6 3
+Level 3: 9 1
+Level 4: 4
+
+
+1: 4  6  3
+2: 5  9
+3: 1  8
+4: 1  9
+5: 7  6  2
+6: 9  8  1  5
+7: 8  5
+8: 7  6  3
+9: 6  2  4
+
+  0  1  2
+0 4--9--2
+  |  |  |
+1 1--6--5
+  |  |  |
+2 3--8--7
+
+1 11,20
+2 10,22
+3 12,20
+
+
+
+ID: 2 is on level 16
+ID: 2026 is on level 54 - that gives a coordinate range of x + y = 54, where the
+top is 40 on both, so 14,40 to 40,14
+ID: 1 is on level 63  23,40 to 40,23
+ID: 3 is on level 67  27,40 to 40,27
+
+The light with ID 1 goes at coordinates 47,30.
+The light with ID 2 goes at coordinates 29,59.
+The light with ID 3 goes at coordinates 56,35.
+
+1 would go to level 77 - 14 difference
+2 would to to level 88 - 72 difference
+3 would go to level 91 - 24 difference
+
+
+Holy shit.... okey.. same idea as part 1, only that we dont stop in the middle,
+two diagonals intersecting will triangulate every single coordinate!
+We can get the full order on all, store the levels on the light, or perhaps not.
+We can calcuate based on which time, we can pass to bfs. 0 or 1. first or second
+bfs. I can store the levels in the lights x, and on the seconds pass, calculate 
+with the new level information a coordinate. How that will happen remains to be
+found.
+
+I know L1 = x + y
+and the distance between two points are (x1 - x2) + (y1-2)
+
+the first points is the corner i will say is 0,0,
+and the second is width,0, so (40,0) for the large one, but 0,2 in the small
+
+so distance to any light from the first point is x-0, y-0 = x + y = L1
+
+and the second is x-0 + y - 2 =  x + y - 2, or x + 2 - y, since its always
+nonnegative! absolute value to the rescue.
+
+so L1 + L2 = 2x + 2, the y cancels out
+
+2 9 4
+5 6 1
+7 8 3
+
+7 is at L1 = 2 and L2 =0
+
+and for that example, 2 = 2 + 2x => 0 = 2x => x=0
+and then we plug that back in, L2 = 2 - y 
+
+y = 2, so 0,2
+
+L1 = x + y
+L2 = 2x + 2 - y
+
+so L1 + L2 = 2x + 2
+x = (L1 + L2 - (w-1)) /2;
+y = L1 -x;
+
+
+ID:1 (1,2)
+ID:2 (0,0)
+ID:3 (2,2)
+ID:4 (0,2)
+ID:5 (1,0)
+ID:6 (1,1)
+ID:7 (2,0)
+ID:8 (2,1)
+ID:9 (0,1)
+
+2 5 7
+9 6 8
+4 1 3
+
+ID:1 (36,27)
+ID:2 (7,9)
+ID:3 (31,36)
+ID:2026 (28,26)
+
+
+The light with ID 1 goes at coordinates 47,30.
+The light with ID 2 goes at coordinates 29,59.
+The light with ID 3 goes at coordinates 56,35.
+
+1 = +x 11 +y 3
+2 = +x 12 +y 50
+3 = +x 25 -y 1
+
+hmm.. a vector from 1 to 2 before and after transformation will tell me
+something about the state of the grid. 
+1 36,27     47,30
+2  7  9     29,59
+-
+  -29-18    -18+29
+
+axis are flipped, and y changed signs... I smell rotation..
+https://en.wikipedia.org/wiki/Rotation_matrix
+A clockwise -90 degree rotation will do that... So i take a vector from 
+id 1 to 2026, and then rotate it, then apply that to the new ID 1 and i have
+my new point!
+
+36,27
+28,26
+-8,-1  -1+8 to the new place
+47,30 => 46,38

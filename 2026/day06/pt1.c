@@ -123,44 +123,44 @@ int pt1(FILE* fp){
         if (lights[i].num){
             count++;
             int nextto=lights[i].other_count;
-            printf("%i:", lights[i].num);
+            // printf("%i:", lights[i].num);
 
             for(int j=0; j< nextto; j++){
-                printf(" %i ", lights[i].other[j]);
+                // printf(" %i ", lights[i].other[j]);
             }
-            printf("\n");
+            // printf("\n");
         }
     }
 
     int square = sqrt(count);
-    printf("there are %i unique numbers, that means this is a %ix%i square\n",
-            count, square, square);
+    // printf("there are %i unique numbers, that means this is a %ix%i square\n",
+    //         count, square, square);
 
     int corner[4]; int corner_idx=0;
     for(int i=0; i<count; i++){
         if (lights[i].other_count == 2) {
             corner[corner_idx++] = i;
-            printf("Found a corner! It is light num %i connected with %i %i\n",
-                    lights[i].num, lights[i].other[0], lights[i].other[1]);
+            // printf("Found a corner! It is light num %i connected with %i %i\n",
+            //         lights[i].num, lights[i].other[0], lights[i].other[1]);
         }
     }
 
-    printf("I now have 4 corners, the first one being num %i\n"
-            "Let us do a BFS on it\n", corner[0]);
+    // printf("I now have 4 corners, the first one being num %i\n"
+    //         "Let us do a BFS on it\n", corner[0]);
 
 
     int diagonal_count = bfs(lights, &lights[corner[0]], diag_one, diag_two, square);
 
     Light *next_starting;
 
-    printf("The diagonal is: ");
-    for(int i=0; i<diagonal_count; i++){
-        printf("%i ", diag_one[i]);
-    }
+    // printf("The diagonal is: ");
+    // for(int i=0; i<diagonal_count; i++){
+    //     printf("%i ", diag_one[i]);
+    // }
     printf("\n");
     for(int i=0; i<diagonal_count; i++){
         if (lights[diag_one[i]].other_count == 2){
-            printf("Found a corner! %i\n", diag_one[i]);
+            // printf("Found a corner! %i\n", diag_one[i]);
             next_starting = &lights[diag_one[i]];
             break;
         }
