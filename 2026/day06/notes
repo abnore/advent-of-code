@@ -1,0 +1,97 @@
+7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3
+
+so, i think we need corners first, if only 2 neighbours its a corner
+
+1 is next to 3,4,6, not corner
+2 is next to 9,5, corner
+3 is next to 8,1 corner
+4 is next to 1,9, corner
+5 is next to 7,6,2, not corner
+6 is next to 9,8,5,1 not corner -- center, since its 3x3
+7 is next to 8,5 corner
+8 is next to 7,3,6 not corner
+9 is next to 2,4,6 not corner
+
+so the 4 corners are 2,3,4,7
+Starting with a random corner, eg 2, give mes 9 and 5 as edges.
+9 is next to 2, which already is there, 4 which is the corner, and then
+6 which has to be placed down in the center.
+
+2 9 4
+5 6
+
+Filling it out gives. And its easy after we begin, we check the num, if it is
+placed we check the next, if corner then is has to go there etc
+
+2 9 4
+5 6 1
+7 8 3
+
+
+starting from a differen point, we see 1 is next to both corners in the example
+so we know they are on the same line, for ex. and next to 3 is 8, which has 7
+(corner) and 6 which then has to go in. And in the example, has to be the
+center
+
+3 8 7  
+1 6
+4
+
+Filling this out see that its the same square, only upside down!
+
+3 8 7  
+1 6 5
+4 9 2
+
+so it is possible so find center fast, but how to code it? 
+
+Both of these commands gave me 1566, which means that I am missing numbers in
+the first column. Also no number is repeated in the first column. 
+
+    grep -oE '^[0-9]+' input.in | sort -n | wc -l
+    grep -oE '^[0-9]+' input.in | sort -n | uniq | wc -l
+
+When matching every number, through this, i indeed get 1681, which is a 41x41
+square
+    grep -oE '[0-9]+' input.in | sort -n | uniq | wc -l
+
+And also, a possible hickup is discovered when i wrote
+    grep -oE '[0-9]+' input.in | sort -n | uniq -c
+
+I see that I am missing 1681, instead I have 2026.  Here are the 4 last with
+tail -4.
+   2 1678
+   4 1679
+   3 1680
+   4 2026
+
+So all the other numbers are accounted for, but only 1566 is the first column.
+I will have to read each line, and build a linked list and then do a BFS or DFS
+to build out the grid. I guess finding the corners first, and figuring out which
+corners are at which spot. Then giving out coordinates to each one, and finding
+the (20,20) which should be the center.
+
+3x3 has index 0-2, with 1 being the center. top index/2
+41x41 is 0-40, with 20 being the center...
+
+
+
+HA! i get it now, if i do a BFS starting at a corner, we will create a diagonal
+that after 40 steps span the middle. The center is one of those nodes!
+If i then do one more BFS, from ONE of those 2 cornerss, i will get the opposing
+diagonal, and only one node will be shared - THE CENTER!
+
+0 1 2
+1 2
+2
+
+we store the num.
+
+First I made a DFS, and that is not correct. I had to google the algorithm, I
+couldnt remember it. BFS is iterative, and uses queue and visited. 
