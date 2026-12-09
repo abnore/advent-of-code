@@ -1,0 +1,47 @@
+A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B
+-----
+10185,13797
+
+X is at 123,456
+Y is -2,+8 from X
+Z is between X and Y
+
+X is [at/between/[-+nuim,_+num]
+
+
+simple recursion, walk the path. Just read in all nodes, walk backwards.. 
+
+==== part 2... 
+
+Its double ended. I have to create a node for every single one, so that
+we can retrieve it in the hashmap...
+
+A problem is then when A is halfway between B and C. Because that means
+ A = (B + C) / 2, and that B = 2A - C, and C = 2A - B.
+ I need a way to store that relationship...
+
+
+ Which means i need to set up a n equation for each node. 
+
+ Still the posibility to be near 1, 2 or non...
+
+ so xA = yB + zC
+
+Instead of saying A = (B + C) / 2, i say 2A = B + C
+
+So there is 3 equations.... 
+
+2A = B + C
+B = 2A - C
+C = 2A - B
+
+Therefore i have to have the coeff x, y, z which can be either 2, 1, or -1
+
+OR 0!! If we have a positionss, or a distance from another distance.... 
