@@ -1,14 +1,3 @@
-The algorithm extends the seed into a much longer string over a series of
-steps. Each step takes the string from the previous step as input and produces
-a new, longer string. (On step 1, there is no previous step, and so its input
-is the seed.)
-
-On each step N (starting with N=1), find the N letters that start from the Nth
-letter in the string, and copy those letters in the reverse order to the end of
-the string. So, step 1 would use just the first letter of the string, step 2
-would use the 2 letters starting with the 2nd letter in the string, step 3
-would use the 3 letters starting with the 3rd letter in the string, and so on.
-
 Seed: abcde
 Password start: 60
 Password length: 8
@@ -38,10 +27,41 @@ dceacbed
 
 its n(n+1)/2
 
-so if n = 5 then 
+so if n = 5 then
 n(n+1) = 15 because 5(6)/2
 
 n+1 = 30n
 
 1 = 30n-n
 1 = n(29)
+
+
+
+03210210332120210321021030321202103210210310321202103210210331032120210321021203310321202103210321203
+14324021434220021432402143432200214324021421432200214324021432143220021432402204321432200214324032204
+14324021434000214324021434220021432402143432200214324021421432200214324021432143220021
+04434120004341220004341412000434234120004304234120004120423412000341204234120024341204234120022434120
+
+
+              111111111122222222223333333333444444444
+     1234567890123456789012345678901234567890123456789
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacb
+
+
+OK.. we need to go backwards. We dont append to a string (obviously), we find
+the triangle numbers, which marks the boundries of every new appended group.
+Since everything is in reverse, the offset from the start of the groups, is
+actually the offset from the end, or vice-verca. Meaning we look up a char
+directly and map it back until we reach the original seed, and then we say which
+character it is.
+
+
+if the index we are at is 15 16 17 18 19
+and we are looking for 17
+then the level is 5 and the original index (where it came from) is 6
+15 16 17 18 19
+ 8  7  6  5  4
+
+6 is then the first in the group of level 1
+
+letters starting with the 100000000000060th letter: edebcaac.
