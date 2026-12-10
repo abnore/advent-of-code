@@ -1,0 +1,47 @@
+The algorithm extends the seed into a much longer string over a series of
+steps. Each step takes the string from the previous step as input and produces
+a new, longer string. (On step 1, there is no previous step, and so its input
+is the seed.)
+
+On each step N (starting with N=1), find the N letters that start from the Nth
+letter in the string, and copy those letters in the reverse order to the end of
+the string. So, step 1 would use just the first letter of the string, step 2
+would use the 2 letters starting with the 2nd letter in the string, step 3
+would use the 3 letters starting with the 3rd letter in the string, and so on.
+
+Seed: abcde
+Password start: 60
+Password length: 8
+
+Step 1:
+abcde
+^    v
+abcdea
+
+Step 2:
+abcdea
+ ^^   vv
+abcdeacb
+
+Password starting at 60th letter, 8 letters long:
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc
+                                                           ^^^^^^^^
+dceacbed
+
+-----
+1+2+3+4+5+6...+10
+1+1+1+1+1+1...+1
+ +1+2+3+4+5...+9
+
+  1+1+1+1+1...+1
+   +1+2+3+4...+8
+
+its n(n+1)/2
+
+so if n = 5 then 
+n(n+1) = 15 because 5(6)/2
+
+n+1 = 30n
+
+1 = 30n-n
+1 = n(29)

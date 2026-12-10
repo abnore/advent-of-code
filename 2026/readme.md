@@ -20,9 +20,9 @@ Each day has:
 | 3 | $${\Large \color{gold}★★}$$ |
 | 4 | $${\Large \color{gold}★★}$$ |
 | 5 | $${\Large \color{gold}★★}$$ |
-| 6 | $${\Large \color{red}★★}$$ |
-| 7 | $${\Large \color{red}★★}$$ |
-| 8 | $${\Large \color{red}★★}$$ |
+| 6 | $${\Large \color{gold}★★}$$ |
+| 7 | $${\Large \color{gold}★\color{silver}★}$$ |
+| 8 | $${\Large \color{gold}★\color{silver}★}$$ |
 | 9 | $${\Large \color{red}★★}$$ |
 | 10 |$${\Large \color{red}★★}$$ |
 | 11 |$${\Large \color{red}★★}$$ |
